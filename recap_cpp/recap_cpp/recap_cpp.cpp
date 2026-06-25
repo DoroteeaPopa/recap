@@ -23,7 +23,28 @@ Semnătură funcție: int numaraBiti(unsigned int n)
 
 Exemplu: Pentru n = 11 (în binar este 1011), funcția va returna 3.
 
-Ce urmărește recrutorul: Cunoașterea operatorilor pe biți (&, >>), esențiali pentru eficiență maximă.*/
+Ce urmărește recrutorul: Cunoașterea operatorilor pe biți (&, >>), esențiali pentru eficiență maximă.
+
+
+Problema4
+Cerință:
+Creează o clasă în C++ numită SenzorViteza care să respecte următoarele reguli:
+
+Atribute private:
+
+vitezaCurenta (de tip int).
+
+Metode publice:
+
+Un constructor implicit care să inițializeze vitezaCurenta cu 0.
+
+O metodă setViteza(int v) care să modifice viteza. Condiție de siguranță: Viteza nu poate fi mai mică de 0 și nici mai 
+mare de 250. Dacă primește o valoare greșită (ex: -10 sau 300), viteza curentă nu se modifică deloc.
+
+O metodă getViteza() care returnează viteza curentă.
+
+O metodă avertizareDepasire(int limita) care returnează true (sau 1) dacă viteza curentă este strict mai mare decât limita,
+și false (sau 0) în caz contrar.*/
 
 
 #include <iostream>
@@ -84,6 +105,34 @@ int numaraBiti(unsigned int n) {
     return ct;
 }
 
+
+class SenzorViteza {
+    int vitezaCurenta;
+
+    public: SenzorViteza() {
+        vitezaCurenta = 0;
+    }
+
+    void setViteza(int v) {
+        if (v > 0 && v <= 250) {
+            vitezaCurenta = v;
+        }
+    }
+
+    int getViteza() {
+        return vitezaCurenta;
+    }
+
+    bool avertizareDepasire(int limita) {
+        if (vitezaCurenta > limita) {
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+};
+
 int main() {
     //pb1
     char str[] = "clasa";
@@ -111,10 +160,28 @@ int main() {
     unsigned int nr = 11;
 
     std::cout << "Problema 3\n";
-    std::cout << "Nr de biti este:"<< numaraBiti(nr);
+    std::cout << "Nr de biti este:"<< numaraBiti(nr) <<"\n";
+
+
+    //pb4-clase
+    SenzorViteza senzor;
+
+    // Test 1: Viteza inițială ar trebui să fie 0
+    // Test 2: Setăm o viteză validă
+    senzor.setViteza(60);
+    // getViteza() ar trebui să returneze 60
+
+    // Test 3: Setăm o viteză invalidă
+    std::cout << senzor.getViteza();
+    // getViteza() ar trebui să rămână tot 60 (valoarea ignorată)
+
+    // Test 4: Avertizare depășire
+    // avertizareDepasire(50) ar trebui să returneze true (60 > 50)
 
 
     return 0;
+
+
 }
 
 
