@@ -7,7 +7,14 @@
 un șir de caractere în stil C (array de char, terminat cu \0) și îl inversează direct în memorie, fără a folosi un string suplimentar 
 sau un alt array.Semnătură funcție: void inverseazaSir(char* str)Exemplu: Dacă primește "clasa", în memorie șirul trebuie să devină 
 "asalc".Ce urmărește recrutorul: Abilitatea de a lucra cu pointeri (doi pointeri: unul la început, unul la final) și evitarea consumului
-suplimentar de memorie (Complexitate $O(1)$ spațiu).*/
+suplimentar de memorie (Complexitate $O(1)$ spațiu).
+
+
+Problema 2: Eliminarea duplicatelor dintr-un vector sortatCerință: Se dă un vector de întregi modificat deja sortat crescător. Scrie o \
+funcție care elimină duplicatele direct din el și returnează noua lungime a vectorului. Nu ai voie să folosești containere suplimentare 
+(gen un alt vector sau std::set).Semnătură funcție: int eliminaDuplicate(int arr[], int n)Exemplu: Pentru arr = {1, 1, 2, 2, 3, 4, 4}, funcția
+modifică vectorul în {1, 2, 3, 4, ...} și returnează 4.Ce urmărește recrutorul: Tehnica „celor doi indici” (one slow-runner, one fast-runner)
+și optimizarea complexității (trebuie să meargă în $O(n)$ ca timp, dintr-o singură parcurgere).*/
 
 
 #include <iostream>
@@ -40,12 +47,48 @@ void inverseazaSir(char* str) {
     }
 }
 
+
+// Trimitem neapărat și lungimea 'n' a vectorului
+int eliminaDuplicate(int arr[], int n) {
+    if (n == 0 || n == 1) return n; // Cazuri de bază
+
+    int indexScriere = 1; // Primul element (arr[0]) este mereu unic, deci începem de la 1
+
+    for (int i = 1; i < n; i++) {
+        // Dacă elementul curent este diferit de cel de dinainte, înseamnă că e unic!
+        if (arr[i] != arr[i - 1]) {
+            arr[indexScriere] = arr[i]; // Îl mutăm în față, compactând vectorul
+            indexScriere++; // Incrementăm poziția de scriere
+        }
+    }
+
+    return indexScriere; // Returnează noua lungime a vectorului curățat
+}
+
+
 int main() {
+    //pb1
     char str[] = "clasa";
 
     inverseazaSir(str);
 
-    std::cout << str; // Va afișa corect: asalc
+    std::cout << "problema1\n";
+    std::cout << str << '\n'; // Va afișa corect: asalc
+
+    //pb2
+    int arr[] = { 1, 2, 2, 3, 4, 4, 5 };
+    int n = sizeof(arr) / sizeof(arr[0]); // Așa se află lungimea unui vector în main!
+
+    int nouaLungime = eliminaDuplicate(arr, n);
+
+    std::cout << "Problema 2\n";
+    std::cout << "Noua lungime: " << nouaLungime << "\n"; // Va afișa 5
+
+    std::cout << "Vectorul modificat: ";
+    for (int i = 0; i < nouaLungime; i++) {
+        std::cout << arr[i] << " "; // Va afișa: 1 2 3 4 5
+    }
+
     return 0;
 }
 
