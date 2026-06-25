@@ -14,7 +14,16 @@ Problema 2: Eliminarea duplicatelor dintr-un vector sortatCerință: Se dă un v
 funcție care elimină duplicatele direct din el și returnează noua lungime a vectorului. Nu ai voie să folosești containere suplimentare 
 (gen un alt vector sau std::set).Semnătură funcție: int eliminaDuplicate(int arr[], int n)Exemplu: Pentru arr = {1, 1, 2, 2, 3, 4, 4}, funcția
 modifică vectorul în {1, 2, 3, 4, ...} și returnează 4.Ce urmărește recrutorul: Tehnica „celor doi indici” (one slow-runner, one fast-runner)
-și optimizarea complexității (trebuie să meargă în $O(n)$ ca timp, dintr-o singură parcurgere).*/
+și optimizarea complexității (trebuie să meargă în $O(n)$ ca timp, dintr-o singură parcurgere).
+
+Problema 3: Lucrul pe biți (Bit Manipulation - Clasică la firme tehnice/embedded)
+Cerință: Scrie o funcție care primește un număr întreg fără semn (unsigned int) și returnează numărul de biți de 1 din reprezentarea lui binară.
+
+Semnătură funcție: int numaraBiti(unsigned int n)
+
+Exemplu: Pentru n = 11 (în binar este 1011), funcția va returna 3.
+
+Ce urmărește recrutorul: Cunoașterea operatorilor pe biți (&, >>), esențiali pentru eficiență maximă.*/
 
 
 #include <iostream>
@@ -65,6 +74,15 @@ int eliminaDuplicate(int arr[], int n) {
     return indexScriere; // Returnează noua lungime a vectorului curățat
 }
 
+int numaraBiti(unsigned int n) {
+
+    int ct = 0;
+    while (n > 0) {
+        n = n & (n - 1); // Șterge cel mai din dreapta bit de 1
+        ct++;            // Am găsit un bit de 1, îl numărăm
+    }
+    return ct;
+}
 
 int main() {
     //pb1
@@ -88,6 +106,13 @@ int main() {
     for (int i = 0; i < nouaLungime; i++) {
         std::cout << arr[i] << " "; // Va afișa: 1 2 3 4 5
     }
+
+    //pb3
+    unsigned int nr = 11;
+
+    std::cout << "Problema 3\n";
+    std::cout << "Nr de biti este:"<< numaraBiti(nr);
+
 
     return 0;
 }
